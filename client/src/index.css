@@ -1,0 +1,227 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .theme {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif
+  }
+
+  :root {
+    /* Dark Mode (Default) - Deep Space Purple */
+    --background: oklch(0.08 0.015 260);
+    --foreground: oklch(0.98 0.01 260);
+    
+    --card: oklch(0.11 0.02 260);
+    --card-foreground: oklch(0.98 0.01 260);
+    
+    --popover: oklch(0.11 0.02 260);
+    --popover-foreground: oklch(0.98 0.01 260);
+    
+    --primary: oklch(0.65 0.22 265);
+    --primary-foreground: oklch(0.98 0.005 260);
+    
+    --secondary: oklch(0.16 0.03 260);
+    --secondary-foreground: oklch(0.90 0.01 260);
+    
+    --muted: oklch(0.14 0.02 260);
+    --muted-foreground: oklch(0.65 0.02 260);
+    
+    --accent: oklch(0.65 0.22 265);
+    --accent-foreground: oklch(0.98 0.005 260);
+    
+    --destructive: oklch(0.62 0.22 25);
+    --destructive-foreground: oklch(0.98 0.01 260);
+    
+    --border: oklch(0.20 0.03 260);
+    --input: oklch(0.18 0.03 260);
+    --ring: oklch(0.65 0.22 265);
+    
+    --radius: 0.85rem;
+    
+    /* Brand specific */
+    --brand-purple: oklch(0.65 0.22 265);
+    --brand-blue: oklch(0.55 0.20 250);
+    --brand-glow: oklch(0.65 0.22 265 / 0.15);
+    
+    --glass-bg: oklch(0.13 0.02 260 / 0.65);
+    --glass-border: oklch(0.35 0.04 260 / 0.25);
+    --mesh-opacity: 0.06;
+  }
+
+  :root.light {
+    /* Light Mode - Soft Arctic Breeze */
+    --background: oklch(0.98 0.005 260);
+    --foreground: oklch(0.15 0.02 260);
+    
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.15 0.02 260);
+    
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.15 0.02 260);
+    
+    --primary: oklch(0.58 0.20 265);
+    --primary-foreground: oklch(0.99 0.005 260);
+    
+    --secondary: oklch(0.94 0.015 260);
+    --secondary-foreground: oklch(0.20 0.02 260);
+    
+    --muted: oklch(0.94 0.015 260);
+    --muted-foreground: oklch(0.45 0.02 260);
+    
+    --accent: oklch(0.58 0.20 265 / 0.1);
+    --accent-foreground: oklch(0.58 0.20 265);
+    
+    --destructive: oklch(0.60 0.20 25);
+    --destructive-foreground: oklch(0.99 0.01 260);
+    
+    --border: oklch(0.88 0.015 260);
+    --input: oklch(0.92 0.015 260);
+    --ring: oklch(0.58 0.20 265);
+    
+    --brand-purple: oklch(0.58 0.20 265);
+    --brand-blue: oklch(0.50 0.18 250);
+    --brand-glow: oklch(0.58 0.20 265 / 0.1);
+    
+    --glass-bg: oklch(1 0 0 / 0.7);
+    --glass-border: oklch(0.15 0.02 260 / 0.08);
+    --mesh-opacity: 0.04;
+  }
+
+  * {
+    @apply border-border outline-ring/50 transition-colors duration-200;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased min-h-screen;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, var(--brand-purple) / 0.08, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 85% 20%, var(--brand-blue) / 0.05, transparent 60%);
+    background-attachment: fixed;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 oklch(0 0 0 / 0.05);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--brand-purple), var(--brand-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 25px var(--brand-purple) / 0.25, 0 0 60px var(--brand-purple) / 0.08;
+  }
+
+  .glow-sm {
+    box-shadow: 0 0 15px var(--brand-purple) / 0.15;
+  }
+
+  .mesh-bg {
+    background-image:
+      radial-gradient(circle at 20% 80%, var(--brand-purple) / var(--mesh-opacity), transparent 50%),
+      radial-gradient(circle at 80% 20%, var(--brand-blue) / var(--mesh-opacity), transparent 50%);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 10px;
+  border: 2px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground) / 0.5;
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px var(--brand-purple) / 0.2; }
+  50% { box-shadow: 0 0 35px var(--brand-purple) / 0.4; }
+}
+
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-slide-up { animation: slide-up-fade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-scale-in { animation: scale-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 25%, var(--brand-purple) / 0.05 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+/* Monaco Review Highlights - Theme Aware */
+.review-highlight-severe {
+  background-color: oklch(0.65 0.23 25 / 0.12) !important;
+  border-bottom: 2px solid oklch(0.65 0.23 25 / 0.3);
+}
+
+.review-highlight-medium {
+  background-color: oklch(0.75 0.18 80 / 0.12) !important;
+  border-bottom: 2px solid oklch(0.75 0.18 80 / 0.3);
+}
+
+.review-highlight-low {
+  border-bottom: 2px solid var(--brand-blue) / 0.4;
+}
+
+/* Staggered delays */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 50ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 150ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(n+6) { animation-delay: 250ms; }
